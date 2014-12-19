@@ -2,6 +2,6 @@
 
 ## Topics
 
-- Learning rate
+- [Learning rate](https://github.com/lantian2012/sgd-r-package/wiki/Learning-Rate)
 - Categorical variable
 - Dataset
