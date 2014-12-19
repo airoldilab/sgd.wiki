@@ -4,4 +4,4 @@
 
 - [Learning rate](https://github.com/lantian2012/sgd-r-package/wiki/Learning-Rate)
 - Categorical variable
-- Dataset
+- [Dataset](https://github.com/lantian2012/sgd-r-package/wiki/Dataset)
