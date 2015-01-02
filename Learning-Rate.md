@@ -1,5 +1,10 @@
 ## Learning Rate
 
+The learning rate is crucial for the convergence and efficiency of first-order SGD.
+We are discussing the following setup
+
+<< \theta_n = \theta_{n-1} + a_n \nabla \ell(\theta_{n-1}; y_n) >>
+
 ### Possible Solution
 #### 1. Use Arma
 - Get covariance matrix by arma::cov(X).
