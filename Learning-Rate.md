@@ -23,12 +23,12 @@ For now I suggest we focus on the more general formulation (2).
 
 What we can do is the following:
 For every i=1, 2, ...
-1. Initialize  Idiag = Identity(p x p) -- this is a diagonal approximation to the Fisher matrix.
-2. Take the gradient  Gi = (y_i - h(xi' θi)) * xi
-3. Take the inverse-square of all components Gi <- Gi^2
-4. Idiag <- Idiag + diag(Gi)  -- sum only in the diagonal.
-5. Compute the inverse Idiag.inv = 1/ Idiag -- this is easy because the matrix is diagonal.
-6. Compute the update 
++ Initialize  Idiag = Identity(p x p) -- this is a diagonal approximation to the Fisher matrix.
++ Take the gradient  Gi = (y_i - h(xi' θi)) * xi
++ Take the inverse-square of all components Gi <- Gi^2
++ Idiag <- Idiag + diag(Gi)  -- sum only in the diagonal.
++ Compute the inverse Idiag.inv = 1/ Idiag -- this is easy because the matrix is diagonal.
++ Compute the update 
     θn = θ_n-1 + Idiag.inv \nabla l(θ_n-1; yn)
 
 This update should be easy because the matrix is diagonal and so the we simply
