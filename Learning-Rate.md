@@ -5,8 +5,6 @@ We are discussing two options:
 
 (1)
 
- ![equation](http://www.sciweavers.org/tex2img.php?eq=%5Ctheta_n%20%3D%20%5Ctheta_%7Bn-1%7D%20%2B%20%5Calpha_n%20%5Cnabla%20l%28%5Ctheta_%7Bn-1%7D%3B%20y_n%29&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0)
-
  θn = θ_n-1 + α_n \nabla l(θ_n-1; yn)
 
 where α_n is a positive sequence.
