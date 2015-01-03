@@ -22,7 +22,6 @@ However, for the case of GLMs the situation could be a bit easier.
 For now I suggest we focus on the more general formulation (2).
 
 What we can do is the following:
----
 For every i=1, 2, ...
 0. Initialize  Idiag = Identity(p x p) -- this is a diagonal approximation to the Fisher matrix.
 1.  Take the gradient  Gi = (y_i - h(xi' θi)) * xi
