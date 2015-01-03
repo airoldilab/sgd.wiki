@@ -25,7 +25,7 @@ What we can do is the following:
 For every i=1, 2, ...
 + Initialize  Idiag = Identity(p x p) -- this is a diagonal approximation to the Fisher matrix.
 + Take the gradient  Gi = (y_i - h(xi' θi)) * xi
-+ Take the inverse-square of all components Gi <- Gi^2
++ Take the square of all components Gi <- Gi^2
 + Idiag <- Idiag + diag(Gi)  -- sum only in the diagonal.
 + Compute the inverse Idiag.inv = 1/ Idiag -- this is easy because the matrix is diagonal.
 + Compute the update 
