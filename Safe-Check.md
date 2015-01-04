@@ -1,0 +1,24 @@
+## Safe Check
+
+Safe checks are implemented in each iteration for checking the validity of estimates. Some of the following check methods should be able to be turned off by the user.
+
+- Start value  
+ Start value is checked at the beginning. η is calculated by the first observation and the start value of θ. Whether η is in the support is checked. Stop if η is out of the support.
+
+- Number of observations  
+ The number of observations is checked at the beginning. The number of observations is compared to the rank of X. Stop if the number of observations is smaller.
+
+- Gradient  
+ The gradient is checked at each iteration. Stop is the gradient is NA.
+
+- Non-finite estimates  
+ The estimate is checked at each iteration. Warn if a coefficient is non-finite.
+
+- Deviance  
+ The deviance is checked at each iteration. Warn if the deviance is non-finite. Stop if the old estimate is null.
+
+- η  
+ Whether η is in the support is checked at each iteration. Stop if η is not in the support. 
+ 
+- Variance of expectation of Y  
+ Var(μ) is checked at each iteration. Stop if var(μ) is NA or 0.
