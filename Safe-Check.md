@@ -14,7 +14,7 @@ Safe checks are implemented in each iteration for checking the validity of estim
 - Non-finite estimates  
  The estimate is checked at each iteration. Warn if a coefficient is non-finite.
 
-- Deviance  
+- Deviance (optional)  
  The deviance is checked at each iteration. Warn if the deviance is non-finite. Stop if the old estimate is null.
 
 - η  
@@ -23,7 +23,7 @@ Safe checks are implemented in each iteration for checking the validity of estim
 - Variance of expectation of Y  
  Var(μ) is checked at each iteration. Stop if var(μ) is NA or 0.
 
-- Convergence  
+- Convergence  (optional)  
  Convergence is checked in the end. Warn if the change in the deviance of last two iterations is larger than the threshold. 
 
 - Boundary  
