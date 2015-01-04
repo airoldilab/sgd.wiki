@@ -22,3 +22,12 @@ Safe checks are implemented in each iteration for checking the validity of estim
  
 - Variance of expectation of Y  
  Var(μ) is checked at each iteration. Stop if var(μ) is NA or 0.
+
+- Convergence  
+ Convergence is checked in the end. Warn if the change in the deviance of last two iterations is larger than the threshold. 
+
+- Boundary  
+ Checked in the end. Warn if heuristic methods are used.
+
+- Validity of μ  
+ Checked in the end. For binomial family, warn if μ is 0 or 1. For Poisson family, warn if μ is 0.
