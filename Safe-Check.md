@@ -2,7 +2,7 @@
 
 Safe checks are implemented in each iteration for checking the validity of estimates. Some of the following check methods should be able to be turned off by the user.
 
-- Start value  
+- Start value (implemented)  
  Start value is checked at the beginning. η is calculated by the first observation and the start value of θ. Whether η is in the support is checked. Stop if η is out of the support.
 
 - Number of observations  
