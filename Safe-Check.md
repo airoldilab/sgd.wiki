@@ -11,25 +11,25 @@ Safe checks are implemented in each iteration for checking the validity of estim
 - Gradient (implemented)  
  The gradient is checked at each iteration. Stop is the gradient is NA or non-finite.
 
-- Non-finite estimates  
+- Non-finite estimates (implemented)  
  The estimate is checked at each iteration. Warn if a coefficient is non-finite.
 
-- Deviance (optional)  
- The deviance is checked at each iteration. Warn if the deviance is non-finite. Stop if the old estimate is null.
+- Deviance (optional) (implemented)  
+ The deviance is checked at each iteration. Stop if the deviance is non-finite.
 
-- η  
+- η (implemented)  
  Whether η is in the support is checked at each iteration. Stop if η is not in the support. 
  
-- Variance of expectation of Y  
+- Variance of expectation of Y (implemented)  
  Var(μ) is checked at each iteration. Stop if var(μ) is NA or 0.
 
-- Convergence  (optional)  
+- Convergence  (optional) (implemented)  
  Convergence is checked in the end. Warn if the change in the deviance of last two iterations is larger than the threshold. 
 
 - Boundary  
  Checked in the end. Warn if heuristic methods are used.
 
-- Validity of μ  
+- Validity of μ (implemented)  
  Checked in the end. For binomial family, warn if μ is 0 or 1. For Poisson family, warn if μ is 0.
 
 - Number of covariates  
