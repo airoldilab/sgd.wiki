@@ -5,11 +5,11 @@ Safe checks are implemented in each iteration for checking the validity of estim
 - Start value (implemented)  
  Start value is checked at the beginning. η is calculated by the first observation and the start value of θ. Whether η is in the support is checked. Stop if η is out of the support.
 
-- Number of observations  
+- Number of observations (implemented)  
  The number of observations is checked at the beginning. The number of observations is compared to the rank of X. Stop if the number of observations is smaller.
 
-- Gradient  
- The gradient is checked at each iteration. Stop is the gradient is NA.
+- Gradient (implemented)  
+ The gradient is checked at each iteration. Stop is the gradient is NA or non-finite.
 
 - Non-finite estimates  
  The estimate is checked at each iteration. Warn if a coefficient is non-finite.
