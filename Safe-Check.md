@@ -34,3 +34,6 @@ Safe checks are implemented in each iteration for checking the validity of estim
 
 - Number of covariates (implemented)  
  Checked in the end. If the number of covariates is greater than the rank of X, excessive covariates will be set to NA and we will throw a warning.
+
+- Validity of estimates  
+ Checked in the end. Check if η is in the support for all observations.
