@@ -32,5 +32,5 @@ Safe checks are implemented in each iteration for checking the validity of estim
 - Validity of μ (implemented)  
  Checked in the end. For binomial family, warn if μ is 0 or 1. For Poisson family, warn if μ is 0.
 
-- Number of covariates  
+- Number of covariates (implemented)  
  Checked in the end. If the number of covariates is greater than the rank of X, excessive covariates will be set to NA and we will throw a warning.
