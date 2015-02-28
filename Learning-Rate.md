@@ -3,18 +3,15 @@
 The learning rate is crucial for the convergence and efficiency of first-order SGD.
 We are discussing two options:
 
-(1)
-
- θn = θ_n-1 + α_n \nabla l(θ_n-1; yn)
+    (1) θ_n = θ_n-1 + α_n \nabla l(θ_n-1; yn)
 
 where α_n is a positive sequence.
 
-(2) 
- θn = θ_n-1 + D_n \nabla l(θ_n-1; yn)
+    (2) θ_n = θ_n-1 + D_n \nabla l(θ_n-1; yn)
 
 where D_n is a diagonal matrix.
 
-In general, α_n and D_n need too approximate the inverse of n*I(θ*) = n*E(h(θ*' xn) * xn * xn')
+In general, α_n and D_n need to approximate the inverse of n*I(θ*) = n*E(h(θ*' xn) * xn * xn')
 and we could obtain those by using cov() function and the observed values.
 (Q: I suppose this is what the following experiments refer to?)
 
