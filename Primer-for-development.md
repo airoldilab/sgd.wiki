@@ -21,6 +21,6 @@ R CMD build sgd
 ```
 
 Check package for CRAN submission
-``{bash}
+```{bash}
 R CMD check sgd_0.1.tar.gz
 ```
