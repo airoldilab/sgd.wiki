@@ -12,3 +12,15 @@ Use devtools to install locally and test things before you push!
 ```{bash}
 R -e 'library(devtools); document(); install()'
 ```
+
+Build package, e.g., for CRAN
+```{bash}
+# assuming pwd is in parent directory of sgd/
+# don't forget to remove dotfiles, e.g., with `rm -rf .git*`
+R CMD build sgd
+```
+
+Check package for CRAN submission
+``{bash}
+R CMD check sgd_0.1.tar.gz
+```
