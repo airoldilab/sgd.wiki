@@ -1,22 +1,30 @@
 ## Learning Rate
 
 The learning rate is crucial for the convergence and efficiency of stochastic gradient descent. There are two solutions:
-
-    (1) θ_n = θ_n-1 + α_n \nabla l(θ_n-1; yn)
-
+```
+(1) θ_n = θ_n-1 + α_n \nabla l(θ_n-1; yn)
+```
 where `α_n` is a positive sequence.
-
-    (2) θ_n = θ_n-1 + D_n \nabla l(θ_n-1; yn)
-
+```
+(2) θ_n = θ_n-1 + D_n \nabla l(θ_n-1; yn)
+```
 where `D_n` is a diagonal matrix.
 
 By the theory from truncating the Taylor expansion at second-order (Newton's method), and also
-natural gradients, `α_n` and `D_n` need to approximate the inverse of `n*I(θ*) =
+natural gradients (Amari, 1998), `α_n` and `D_n` need to approximate the inverse of `n*I(θ*) =
 n*E(h(θ*' xn) * xn * xn')`.
 
 We implement the following learning rates:
-* `uni-dim`:
-* `uni-dim-eigen`:
+* `uni-dim`: the generalized formulation mentioned in Xu (2011) with scalar hyperparameters `γ`, `α`, `c`, `scale`:
+```
+α_n = scale * γ/(1 + αγn)^(-c)
+```
+The defaults are `scale=1`, `γ=1`, `α` the minimum eigenvalue of the covariance of the data's design matrix, `c=2/3`.
+* `uni-dim-eigen`: we approximate based on the eigenvalues of the observed Fisher information at the single data point
+```
+D_n = I * d/(trace(I_hat) * n)
+```
+where `I` is the `d`-by-`d` identity matrix, `d` the number of features, and `I_hat` the observed Fisher information is calculated by evaluating the score function at the data point and taking the outer product with itself, i.e., `score_func(data_pt) * score_func(data_pt)^T`
 * `p-dim`:
 * `p-dim-weighted`:
 * `adagrad`:
