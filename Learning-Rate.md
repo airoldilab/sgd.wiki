@@ -5,17 +5,19 @@ We are discussing two options:
 
     (1) θ_n = θ_n-1 + α_n \nabla l(θ_n-1; yn)
 
-where α_n is a positive sequence.
+where `α_n` is a positive sequence.
 
     (2) θ_n = θ_n-1 + D_n \nabla l(θ_n-1; yn)
 
-where D_n is a diagonal matrix.
+where `D_n` is a diagonal matrix.
 
-In general, α_n and D_n need to approximate the inverse of n*I(θ*) = n*E(h(θ*' xn) * xn * xn')
-and we could obtain those by using cov() function and the observed values.
-(Q: I suppose this is what the following experiments refer to?)
+By the theory from truncating the Taylor expansion at second-order, and also
+natural gradients, `α_n` and `D_n` need to approximate the inverse of `n*I(θ*) =
+n*E(h(θ*' xn) * xn * xn')`.
 
-However, for the case of GLMs the situation could be a bit easier.
+### GLMs
+we could obtain the approximations by using `cov()` function and
+the observed values. For the case of GLMs the situation could be a bit easier.
 For now I suggest we focus on the more general formulation (2).
 
 What we can do is the following:
@@ -39,4 +41,4 @@ multiply two vectors element-wise.
   - p = 100, n = 500000, cov() takes 2.7s. Complexity: O(n)
   - Hence, Complexity: O(np^2)
 - Get eigen values by arma::eig_gen().  
-  - p=1000, eig_gen() takes 10s. Complexity: O(n^2.8)  
+  - p=1000, eig_gen() takes 10s. Complexity: O(n^2.8)
