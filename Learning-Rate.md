@@ -1,4 +1,4 @@
-## Learning Rate
+# Learning Rate
 
 The learning rate is crucial for the convergence and efficiency of stochastic gradient descent. There are two solutions:
 ```
@@ -14,21 +14,33 @@ By the theory from truncating the Taylor expansion at second-order (Newton's met
 natural gradients (Amari, 1998), `α_n` and `D_n` need to approximate the inverse of `n*I(θ*) =
 n*E(h(θ*' xn) * xn * xn')`.
 
-We implement the following learning rates:
-* `uni-dim`: the generalized formulation mentioned in Xu (2011) with scalar hyperparameters `γ`, `α`, `c`, `scale`:
+## Implemented learning rates
+### uni-dim
+We adopt the generalized formulation mentioned in Xu (2011) with scalar hyperparameters `γ`, `α`, `c`, `scale`.
 ```
 α_n = scale * γ/(1 + αγn)^(-c)
 ```
 The defaults are `scale=1`, `γ=1`, `α` the minimum eigenvalue of the covariance of the data's design matrix, `c=2/3`.
-* `uni-dim-eigen`: we approximate based on the eigenvalues of the observed Fisher information at the single data point
-```
-D_n = I * d/(trace(I_hat) * n)
-```
-where `I` is the `d`-by-`d` identity matrix, `d` the number of features, and `I_hat` the observed Fisher information is calculated by evaluating the score function at the data point and taking the outer product with itself, i.e., `score_func(data_pt) * score_func(data_pt)^T`
-* `p-dim`:
-* `p-dim-weighted`:
-* `adagrad`:
 
+### uni-dim-eigen
+We build a simple matrix approximation to the Fisher information based on an upper bound of the minimum eigenvalue of the observed Fisher information
+```
+D_n = I * 1/(λ_min * n)
+```
+where `I` is the `d`-by-`d` identity matrix and `d` the number of features. `λ_min` is bounded by the basic expression
+```
+λ_min ≤ trace(I_hat)/d
+```
+where the observed Fisher information `I_hat` is calculated by evaluating the score function at the data point in the current iteration, and taking the outer product with itself: `score_func(data_pt) * score_func(data_pt)^T`.
+
+### p-dim
+
+### p-dim-weighted
+
+### adagrad
+We follow Duchi et al. (2011). 
+
+## Miscellaneous
 ### GLMs
 we could obtain the approximations by using `cov()` function and
 the observed values. For the case of GLMs the situation could be a bit easier.
