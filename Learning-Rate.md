@@ -1,5 +1,3 @@
-# Learning Rate
-
 The learning rate is crucial for the convergence and efficiency of stochastic gradient descent. There are two solutions:
 ```
 (1) θ_n = θ_n-1 + α_n \nabla l(θ_n-1; yn)
