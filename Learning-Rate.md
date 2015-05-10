@@ -1,7 +1,6 @@
 ## Learning Rate
 
-The learning rate is crucial for the convergence and efficiency of first-order SGD.
-We are discussing two options:
+The learning rate is crucial for the convergence and efficiency of stochastic gradient descent. There are two solutions:
 
     (1) θ_n = θ_n-1 + α_n \nabla l(θ_n-1; yn)
 
@@ -11,9 +10,16 @@ where `α_n` is a positive sequence.
 
 where `D_n` is a diagonal matrix.
 
-By the theory from truncating the Taylor expansion at second-order, and also
+By the theory from truncating the Taylor expansion at second-order (Newton's method), and also
 natural gradients, `α_n` and `D_n` need to approximate the inverse of `n*I(θ*) =
 n*E(h(θ*' xn) * xn * xn')`.
+
+We implement the following learning rates:
+* `uni-dim`:
+* `uni-dim-eigen`:
+* `p-dim`:
+* `p-dim-weighted`:
+* `adagrad`:
 
 ### GLMs
 we could obtain the approximations by using `cov()` function and
