@@ -1,12 +1,12 @@
-The learning rate is crucial for the convergence and efficiency of stochastic gradient descent. There are two solutions:
+The learning rate is crucial for the convergence and efficiency of stochastic gradient descent. There are two types of solutions:
 ```
 (1) θ_n = θ_{n-1} + α_n \nabla l(θ_{n-1}; yn)
 ```
-where `α_n` is a positive sequence.
+where `α_n` is a scalar.
 ```
 (2) θ_n = θ_{n-1} + D_n \nabla l(θ_{n-1}; yn)
 ```
-where `D_n` is a diagonal matrix.
+where `D_n` is a matrix.
 
 By the theory from truncating the Taylor expansion at second-order (Newton's method), and also
 natural gradients (Amari, 1998), `α_n` and `D_n` should approximate the inverse of the Fisher information at the current iterate `θ_{n-1}`:
