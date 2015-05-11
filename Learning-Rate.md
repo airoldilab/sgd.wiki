@@ -40,14 +40,12 @@ D_n = 1/diag(I_hat)
 ```
 `diag()` means the matrix using only the diagonal entries, and the observed Fisher information `I_hat` is calculated by evaluating the score function at the data point in the current iteration, and taking the outer product with itself: `\nabla l(θ_{n-1}; yn)*(\nabla l(θ_{n-1}; yn))^T`.
 
-### p-dim-weighted
-This is the same as `p-dim` but is a discounted sum of the ... TODO
-
 ### adagrad
-We follow Duchi et al. (2011). It can be interpreted as the same as `p-dim` but with a `1/2` exponent derived from worst case analysis, i.e., so that the learning rate does not decay too slowly.
+We follow Duchi et al. (2011).
 ```
 D_n = 1/diag(I_hat)^(1/2)
 ```
+`diag()` means the matrix using only the diagonal entries, and the observed Fisher information `I_hat` is the sum of two terms: `I_hat` from the previous iteration, and the score function at the data point in the current iteration outer product-ed with itself, i.e., `\nabla l(θ_{n-1}; yn)*(\nabla l(θ_{n-1}; yn))^T`.
 
 ## Miscellaneous
 ### GLMs
