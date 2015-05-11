@@ -47,32 +47,3 @@ I_hat = I_hat + diag(I_hat_new)
 D_n = 1/(I_hat)^(1/2)
 ```
 The observed Fisher information `I_hat` is the sum of two terms: `I_hat` from the previous iteration, and `I_hat_new` which is the score function at the data point in the current iteration outer product-ed with itself, i.e., `\nabla l(θ_{n-1}; yn)*(\nabla l(θ_{n-1}; yn))^T`.
-
-## Miscellaneous
-### GLMs
-we could obtain the approximations by using `cov()` function and
-the observed values. For the case of GLMs the situation could be a bit easier.
-For now I suggest we focus on the more general formulation (2).
-
-What we can do is the following:
-For every i=1, 2, ...
-+ Initialize  Idiag = Identity(p x p) -- this is a diagonal approximation to the Fisher matrix.
-+ Take the gradient  Gi = (y_i - h(xi' θi)) * xi
-+ Take the square of all components Gi <- Gi^2
-+ Idiag <- Idiag + diag(Gi)  -- sum only in the diagonal.
-+ Compute the inverse Idiag.inv = 1/ Idiag -- this is easy because the matrix is diagonal.
-+ Compute the update 
-    θn = θ_n-1 + Idiag.inv \nabla l(θ_n-1; yn)
-
-This update should be easy because the matrix is diagonal and so the we simply
-multiply two vectors element-wise.
-
-### Possible Solution
-#### 1. Use Arma
-- Get covariance matrix by arma::cov(X).
-  - p=100, n=100000, cov() takes 0.53s.
-  - p=1000, n = 100000, cov() takes 13s. Complexity: O(p^2)
-  - p = 100, n = 500000, cov() takes 2.7s. Complexity: O(n)
-  - Hence, Complexity: O(np^2)
-- Get eigen values by arma::eig_gen().  
-  - p=1000, eig_gen() takes 10s. Complexity: O(n^2.8)
