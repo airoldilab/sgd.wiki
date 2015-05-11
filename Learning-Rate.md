@@ -23,11 +23,11 @@ We adopt the generalized formulation mentioned in Xu (2011) with scalar hyperpar
 The defaults are `scale=1`, `γ=1`, `α` is the minimum eigenvalue of the covariance of the data's design matrix, and `c=1` if not averaging, `c=2/3` if averaging.
 
 ### one-dim-eigen
-We build a one-parameter matrix approximation to the Fisher information based on an upper bound of the minimum eigenvalue of the observed Fisher information:
+We build a scalar approximation to the Fisher information based on an upper bound of the minimum eigenvalue of the observed Fisher information:
 ```
-D_n = I * 1/(λ_min * n)
+D_n = 1/(λ_min * n)
 ```
-where `I` is the `d`-by-`d` identity matrix and `d` the number of features. `λ_min` is bounded by (and thus substituted by) the basic expression
+`λ_min` is bounded by (and thus substituted by) the basic expression
 ```
 λ_min ≤ trace(I_hat)/d
 ```
