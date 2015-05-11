@@ -25,7 +25,7 @@ The defaults are `scale=1`, `γ=1`, `α` is the minimum eigenvalue of the covari
 ### one-dim-eigen
 We build a scalar approximation to the Fisher information based on an upper bound of the minimum eigenvalue of the observed Fisher information:
 ```
-D_n = 1/(λ_min * n)
+α_n = 1/(λ_min * n)
 ```
 `λ_min` is bounded by (and thus substituted by) the basic expression
 ```
