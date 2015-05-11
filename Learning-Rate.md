@@ -1,42 +1,51 @@
 The learning rate is crucial for the convergence and efficiency of stochastic gradient descent. There are two solutions:
 ```
-(1) θ_n = θ_n-1 + α_n \nabla l(θ_n-1; yn)
+(1) θ_n = θ_{n-1} + α_n \nabla l(θ_{n-1}; yn)
 ```
 where `α_n` is a positive sequence.
 ```
-(2) θ_n = θ_n-1 + D_n \nabla l(θ_n-1; yn)
+(2) θ_n = θ_{n-1} + D_n \nabla l(θ_{n-1}; yn)
 ```
 where `D_n` is a diagonal matrix.
 
 By the theory from truncating the Taylor expansion at second-order (Newton's method), and also
-natural gradients (Amari, 1998), `α_n` and `D_n` need to approximate the inverse of `n*I(θ*) =
-n*E(h(θ*' xn) * xn * xn')`.
+natural gradients (Amari, 1998), `α_n` and `D_n` need to approximate the inverse of the Fisher information `I(θ_{n-1}) =
+E[\nabla l(θ_{n-1}; yn)*(\nabla l(θ_{n-1}; yn))^T]`.
 
 ## Implemented learning rates
 ### uni-dim
-We adopt the generalized formulation mentioned in Xu (2011) with scalar hyperparameters `γ`, `α`, `c`, `scale`.
+We adopt the generalized formulation mentioned in Xu (2011) with scalar hyperparameters `γ`, `α`, `c`, `scale`:
 ```
 α_n = scale * γ/(1 + αγn)^(-c)
 ```
 The defaults are `scale=1`, `γ=1`, `α` is the minimum eigenvalue of the covariance of the data's design matrix, and `c=2/3`.
 
 ### uni-dim-eigen
-We build a simple matrix approximation to the Fisher information based on an upper bound of the minimum eigenvalue of the observed Fisher information
+We build a one-parameter matrix approximation to the Fisher information based on an upper bound of the minimum eigenvalue of the observed Fisher information:
 ```
 D_n = I * 1/(λ_min * n)
 ```
-where `I` is the `d`-by-`d` identity matrix and `d` the number of features. `λ_min` is bounded by the basic expression
+where `I` is the `d`-by-`d` identity matrix and `d` the number of features. `λ_min` is bounded by (and thus substituted by) the basic expression
 ```
 λ_min ≤ trace(I_hat)/d
 ```
-where the observed Fisher information `I_hat` is calculated by evaluating the score function at the data point in the current iteration, and taking the outer product with itself: `score_func(data_pt) * score_func(data_pt)^T`.
+where the observed Fisher information `I_hat` is calculated by evaluating the score function at the data point in the current iteration, and taking the outer product with itself: `\nabla l(θ_{n-1}; yn)*(\nabla l(θ_{n-1}; yn))^T`.
 
 ### p-dim
+We build a `d`-parameter (diagonal) matrix approximation to the Fisher information based on the diagonal of the observed Fisher information:
+```
+D_n = 1/diag(I_hat)
+```
+`diag()` means the matrix using only the diagonal entries, and the observed Fisher information `I_hat` is calculated by evaluating the score function at the data point in the current iteration, and taking the outer product with itself: `\nabla l(θ_{n-1}; yn)*(\nabla l(θ_{n-1}; yn))^T`.
 
 ### p-dim-weighted
+This is the same as `p-dim` but is a discounted sum of the ... TODO
 
 ### adagrad
-We follow Duchi et al. (2011). 
+We follow Duchi et al. (2011). It can be interpreted as the same as `p-dim` but with a `1/2` exponent derived from worst case analysis, i.e., so that the learning rate does not decay too slowly.
+```
+D_n = 1/diag(I_hat)^(1/2)
+```
 
 ## Miscellaneous
 ### GLMs
