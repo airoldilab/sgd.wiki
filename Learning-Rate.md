@@ -20,7 +20,7 @@ We adopt the generalized formulation mentioned in Xu (2011) with scalar hyperpar
 ```
 α_n = scale * γ/(1 + αγn)^(-c)
 ```
-The defaults are `scale=1`, `γ=1`, `α` is the minimum eigenvalue of the covariance of the data's design matrix, and `c=2/3`.
+The defaults are `scale=1`, `γ=1`, `α` is the minimum eigenvalue of the covariance of the data's design matrix, and `c=1` if not averaging, `c=2/3` if averaging.
 
 ### one-dim-eigen
 We build a one-parameter matrix approximation to the Fisher information based on an upper bound of the minimum eigenvalue of the observed Fisher information:
