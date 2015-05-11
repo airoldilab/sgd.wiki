@@ -43,9 +43,9 @@ D_n = 1/diag(I_hat)
 ### adagrad
 We follow Duchi et al. (2011).
 ```
-D_n = 1/(I_hat_old + diag(I_hat_new))^(1/2)
+D_n = 1/(I_hat + diag(I_hat_new))^(1/2)
 ```
-The observed Fisher information `I_hat` is the sum of two terms: `I_hat_old` from the previous iteration, and `I_hat_new` which is the same `I_hat` in `d-dim`. That is, it is the score function at the data point in the current iteration outer product-ed with itself, i.e., `\nabla l(θ_{n-1}; yn)*(\nabla l(θ_{n-1}; yn))^T`.
+The observed Fisher information `I_hat` is the sum of two terms: `I_hat` from the previous iteration, and `I_hat_new` which is the same `I_hat` in `d-dim`. That is, it is the score function at the data point in the current iteration outer product-ed with itself, i.e., `\nabla l(θ_{n-1}; yn)*(\nabla l(θ_{n-1}; yn))^T`.
 
 ## Miscellaneous
 ### GLMs
