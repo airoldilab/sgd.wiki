@@ -9,8 +9,10 @@ where `α_n` is a positive sequence.
 where `D_n` is a diagonal matrix.
 
 By the theory from truncating the Taylor expansion at second-order (Newton's method), and also
-natural gradients (Amari, 1998), `α_n` and `D_n` need to approximate the inverse of the Fisher information `I(θ_{n-1}) =
-E[\nabla l(θ_{n-1}; yn)*(\nabla l(θ_{n-1}; yn))^T]`.
+natural gradients (Amari, 1998), `α_n` and `D_n` should approximate the inverse of the Fisher information at the current iterate `θ_{n-1}`:
+```
+I(θ_{n-1})^{-1} = E[\nabla l(θ_{n-1}; yn)*(\nabla l(θ_{n-1}; yn))^T]^{-1}
+```
 
 ## Implemented learning rates
 ### uni-dim
