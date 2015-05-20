@@ -25,7 +25,9 @@ We follow Sutskever (2012, Section 7.2) which is an expository dialogue of momen
 v_n = μ v_{n-1} + α_n ∇l(θ_{n-1} + μv_{n-1}; yn)
 θ_n = θ_{n-1} + v_n
 ```
-The defaults are `μ=` which determines how much to weight gradient history. Note that the only difference from classical momentum is that one evaluates the gradient at `θ_{n-1}` instead of `θ_{n-1} + μv_{n-1}`. Nesterov momentum almost always performs better in practice than classical momentum. The intuition is that Nesterov momentum makes a partial update first closer to `θ_n`, allowing it to change its velocity more quickly and responsively.
+The defaults are `μ=` which determines how much to weight gradient history.
+
+Note that the only difference from classical momentum is that one evaluates the gradient at `θ_{n-1}` instead of `θ_{n-1} + μv_{n-1}`. Nesterov momentum almost always performs better in practice than classical momentum. The intuition is that Nesterov momentum makes a partial update first closer to `θ_n`, allowing it to change its velocity more quickly and responsively.
 
 ## averaging
 This can be used in conjunction with any parameter update.
