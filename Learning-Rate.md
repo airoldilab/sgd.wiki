@@ -62,19 +62,39 @@ D_n = α/(I_hat + ε)^(1/2)
 ```
 The observed Fisher information `I_hat` is the weighted average of two terms: `I_hat` from the previous iteration, and `I_hat_new` which is the diagonal of `∇l(θ_{n-1}; yn)∇l(θ_{n-1}; yn)^T`. The defaults are a step size `α=1`, decay rate `γ=0.9` which determines how much to weight previous information, and value `ε=1e-6` to prevent division by zero and other numerical stability reasons.
 
-### nesterov
-We follow Sutskever (2012, Section 7.2) which is an expository dialogue of momentum via Nesterov's accelerated gradient (1983).
-```
-v_n = μ v_{n-1} - α_n ∇l(θ_{n-1} + μv_{n-1}; yn)
-θ_n = θ_{n-1} + v_n
-```
-Note that there is a more classical method also known as momentum, whose only difference from Nesterov's accelerated gradient is that one evaluates the gradient at `θ_{n-1}` instead of `θ_{n-1} + μv_{n-1}`. Classical momentum is not used in practice anymore as Nesterov momentum almost always performs better. The intuition is that Nesterov momentum performs a partial update first which is similar to `θ_n`, allowing it to change its velocity more quickly and responsively.
-
 ### adam
 We follow Kingma and Ba (2015). The idea is to combine nice properties from both Adagrad and rmsprop.
 
 ### k-fac
 We follow Martens and Grosse (2015). The idea is to efficiently approximate the inverse Fisher information based on block diagonals.
+
+## Parameter updates
+### standard
+```
+θ_n = θ_{n-1} + α_n ∇l(θ_{n-1}; yn)
+```
+
+### implicit
+We follow Toulis and Airoldi (2014). This can be shown to be equivalent to proximal methods.
+```
+θ_n = θ_{n-1} + α_n ∇l(θ_n; yn)
+```
+
+### momentum
+We follow Sutskever (2012, Section 7.2) which is an expository dialogue of momentum via both the classical version and Nesterov's accelerated gradient (1983).
+```
+v_n = μ v_{n-1} - α_n ∇l(θ_{n-1}; yn)
+θ_n = θ_{n-1} + v_n
+```
+The defaults are `μ=` which determines how much to weight gradient history.
+
+### nesterov
+We follow Sutskever (2012, Section 7.2) which is an expository dialogue of momentum via both the classical version and Nesterov's accelerated gradient (1983).
+```
+v_n = μ v_{n-1} - α_n ∇l(θ_{n-1} + μv_{n-1}; yn)
+θ_n = θ_{n-1} + v_n
+```
+The defaults are `μ=` which determines how much to weight gradient history. Note that the only difference from classical momentum is that one evaluates the gradient at `θ_{n-1}` instead of `θ_{n-1} + μv_{n-1}`. Nesterov momentum almost always performs better in practice than classical momentum. The intuition is that Nesterov momentum makes a partial update first closer to `θ_n`, allowing it to change its velocity more quickly and responsively.
 
 ## Recommended resources
 * [Course notes for Stanford's CS231n Convolutional Neural Networks for Visual Recognition](http://cs231n.github.io/neural-networks-3/) by Andrej Karpathy.
