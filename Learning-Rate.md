@@ -30,10 +30,10 @@ We build a scalar approximation to the Fisher information based on an upper boun
 ```
 `λ_min` is bounded by (and thus substituted by) the basic expression
 ```
-λ_min ≤ trace(I_hat)/d
-I_hat = ∇l(θ_{n-1}; yn)∇l(θ_{n-1}; yn)^T
+λ_min ≤ sum(I_hat)/d
+I_hat = ∇l(θ_{n-1}; yn)^2
 ```
-with the observed Fisher information `I_hat`.
+The trace of the observed Fisher information `I_hat`, i.e., the sum of the diagonal entries of `∇l(θ_{n-1}; yn)[∇l(θ_{n-1}; yn)]^T`, can be efficiently calculated by taking the sum of the component-wise squares of `∇l(θ_{n-1}; yn)`.
 
 ## d-dim
 We build a `d`-parameter (diagonal) matrix approximation to the Fisher information based on the diagonal of the observed Fisher information:
@@ -41,7 +41,7 @@ We build a `d`-parameter (diagonal) matrix approximation to the Fisher informati
 I_hat = ∇l(θ_{n-1}; yn)^2
 D_n = 1/I_hat
 ```
-We save computation by noting that the diagonal of the observed Fisher information, i.e., the diagonal of `∇l(θ_{n-1}; yn)∇l(θ_{n-1}; yn)^T`, is equivalent to taking the component-wise square of `∇l(θ_{n-1}; yn)`.
+We save computation by noting that the diagonal of the observed Fisher information, i.e., the diagonal of `∇l(θ_{n-1}; yn)∇l(θ_{n-1}; yn)^T`, is equivalent to taking the component-wise squares of `∇l(θ_{n-1}; yn)`.
 
 ## adagrad
 We follow Duchi et al. (2011). The idea is to perform a diagonal approximation to the Fisher information based on including previous history of the Fisher information with the new one.
