@@ -6,10 +6,11 @@ There are several forms of performing the parameter update.
 ```
 
 ## implicit
-We follow Toulis and Airoldi (2014). This can be shown to be equivalent to proximal methods.
+We follow Toulis and Airoldi (2014). The idea is to use information from the gradient at the current iteration rather than the previous in order to make more intelligent decisions.
 ```
 θ_n = θ_{n-1} + α_n ∇l(θ_n; yn)
 ```
+This can be shown to be equivalent to proximal methods.
 
 ## momentum
 We follow Sutskever (2012, Section 7.2) which is an expository dialogue of momentum via both the classical version and Nesterov's accelerated gradient (1983).
