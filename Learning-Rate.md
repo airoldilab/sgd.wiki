@@ -56,9 +56,9 @@ We follow Tieleman and Hinton (2012). The idea is to normalize the stochastic gr
 ```
 g_new = ∇l(θ_{n-1}; yn)
 g_hist = γ * g_hist + (1 - γ) * g_new^2
-D_n = α/(g_hist + ε)^(1/2)
+D_n = α/(g_hist)^(1/2)
 ```
-The defaults are a step size `α=1`, decay rate `γ=0.9` which determines how much to weight previous information, and value `ε=1e-6` to prevent division by zero.
+The defaults are a step size `α=1`, decay rate `γ=0.9` which determines how much to weight previous information.
 
 ### nesterov
 We follow Sutskever (2012, Section 7.2) which is an expository dialogue of momentum via Nesterov's accelerated gradient (1983).
