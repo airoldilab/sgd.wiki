@@ -68,34 +68,6 @@ We follow Kingma and Ba (2015). The idea is to combine nice properties from both
 ### k-fac
 We follow Martens and Grosse (2015). The idea is to efficiently approximate the inverse Fisher information based on block diagonals.
 
-## Parameter updates
-### standard
-```
-θ_n = θ_{n-1} + α_n ∇l(θ_{n-1}; yn)
-```
-
-### implicit
-We follow Toulis and Airoldi (2014). This can be shown to be equivalent to proximal methods.
-```
-θ_n = θ_{n-1} + α_n ∇l(θ_n; yn)
-```
-
-### momentum
-We follow Sutskever (2012, Section 7.2) which is an expository dialogue of momentum via both the classical version and Nesterov's accelerated gradient (1983).
-```
-v_n = μ v_{n-1} - α_n ∇l(θ_{n-1}; yn)
-θ_n = θ_{n-1} + v_n
-```
-The defaults are `μ=` which determines how much to weight gradient history.
-
-### nesterov
-We follow Sutskever (2012, Section 7.2) which is an expository dialogue of momentum via both the classical version and Nesterov's accelerated gradient (1983).
-```
-v_n = μ v_{n-1} - α_n ∇l(θ_{n-1} + μv_{n-1}; yn)
-θ_n = θ_{n-1} + v_n
-```
-The defaults are `μ=` which determines how much to weight gradient history. Note that the only difference from classical momentum is that one evaluates the gradient at `θ_{n-1}` instead of `θ_{n-1} + μv_{n-1}`. Nesterov momentum almost always performs better in practice than classical momentum. The intuition is that Nesterov momentum makes a partial update first closer to `θ_n`, allowing it to change its velocity more quickly and responsively.
-
 ## Recommended resources
 * [Course notes for Stanford's CS231n Convolutional Neural Networks for Visual Recognition](http://cs231n.github.io/neural-networks-3/) by Andrej Karpathy.
 * [Advances in optimizing Recurrent Networks](http://arxiv.org/abs/1212.0901v2) by Yoshua Bengio, Nicolas Boulanger-Lewandowski, and Razvan Pascanu.
