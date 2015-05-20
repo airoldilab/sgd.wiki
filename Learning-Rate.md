@@ -71,7 +71,7 @@ v_n = μ v_{n-1} - α_n ∇l(θ_{n-1} + μv_{n-1}; yn)
 Note that there is a more classical method also known as momentum, whose only difference from Nesterov's accelerated gradient is that one evaluates the gradient at `θ_{n-1}` instead of `θ_{n-1} + μv_{n-1}`. Classical momentum is not used in practice anymore as Nesterov momentum almost always performs better. The intuition is that Nesterov momentum performs a partial update first which is similar to `θ_n`, allowing it to change its velocity more quickly and responsively.
 
 ### adam
-We follow Kingma and Ba (2015). The idea is to combine elements of diagonal scaling from Adagrad and momentum from rmsprop.
+We follow Kingma and Ba (2015). The idea is to combine nice properties from both Adagrad and rmsprop.
 
 ### k-fac
 We follow Martens and Grosse (2015). The idea is to efficiently approximate the inverse Fisher information based on block diagonals.
