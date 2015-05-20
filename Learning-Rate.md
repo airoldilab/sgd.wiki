@@ -40,7 +40,7 @@ We build a `d`-parameter (diagonal) matrix approximation to the Fisher informati
 I_hat = ∇l(θ_{n-1}; yn)^2
 D_n = 1/I_hat
 ```
-`I_hat` is the diagonal of the observed Fisher information, i.e., the diagonal of `∇l(θ_{n-1}; yn)∇l(θ_{n-1}; yn)^T`, which is equivalent to taking the component-wise square of `∇l(θ_{n-1}; yn)`.
+We save computation by noting that the diagonal of the observed Fisher information, i.e., the diagonal of `∇l(θ_{n-1}; yn)∇l(θ_{n-1}; yn)^T`, is equivalent to taking the component-wise square of `∇l(θ_{n-1}; yn)`.
 
 ### adagrad
 We follow Duchi et al. (2011). The idea is to perform a diagonal approximation to the inverse Fisher information based on running sums of previous iterations' approximations.
