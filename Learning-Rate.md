@@ -52,11 +52,11 @@ D_n =  α/(I_hat + ε)^(1/2)
 The observed Fisher information `I_hat` is the sum of two terms: `I_hat` from the previous iteration, and `I_hat_new` which is the diagonal of `∇l(θ_{n-1}; yn)∇l(θ_{n-1}; yn)^T`. The defaults are a step size `alpha=1` and value `ε=1e-6` to prevent division by zero and other numerical stability reasons.
 
 ### rmsprop
-We follow Tieleman and Hinton (2012). The idea is to normalize the stochastic gradient based on gradient history, whereas otherwise too noisy gradients could lead to taking large steps in the wrong direction.
+We follow Tieleman and Hinton (2012). The idea is to make Adagrad less aggressive by no longer requiring a monotonically decreasing learning rate. It takes a moving average of previous history of the Fisher information with the new one.
 ```
-g_new = ∇l(θ_{n-1}; yn)
-g_hist = γ * g_hist + (1 - γ) * g_new^2
-D_n = α/(g_hist + ε)^(1/2)
+I_hat_new = ∇l(θ_{n-1}; yn)
+I_hat = γ * I_hat + (1 - γ) * I_hat^2
+D_n = α/(I_hat + ε)^(1/2)
 ```
 The defaults are a step size `α=1`, decay rate `γ=0.9` which determines how much to weight previous information, and value `ε=1e-6` to prevent division by zero and other numerical stability reasons.
 
