@@ -35,6 +35,12 @@ This can be used in conjunction with any parameter update.
 θ_bar_n = (n-1)/n θ_bar_{n-1} + 1/n θ_n
 ```
 
+## stochastic average gradient
+We follow Le Roux et al. (2012).
+
+## stochastic variance reduced gradient
+We follow Johnson and Zhang (2013).
+
 ## Recommended resources
 * [Course notes for Stanford's CS231n Convolutional Neural Networks for Visual Recognition](http://cs231n.github.io/neural-networks-3/) by Andrej Karpathy.
 * [Advances in optimizing Recurrent Networks](http://arxiv.org/abs/1212.0901v2) by Yoshua Bengio, Nicolas Boulanger-Lewandowski, and Razvan Pascanu.
