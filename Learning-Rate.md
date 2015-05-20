@@ -43,7 +43,7 @@ D_n = 1/I_hat
 We save computation by noting that the diagonal of the observed Fisher information, i.e., the diagonal of `∇l(θ_{n-1}; yn)∇l(θ_{n-1}; yn)^T`, is equivalent to taking the component-wise square of `∇l(θ_{n-1}; yn)`.
 
 ### adagrad
-We follow Duchi et al. (2011). The idea is to perform a diagonal approximation to the inverse Fisher information based on running sums of previous iterations' approximations.
+We follow Duchi et al. (2011). The idea is to perform a diagonal approximation to the Fisher information based on running sums of previous iterations' approximations.
 ```
 I_hat_new = ∇l(θ_{n-1}; yn)^2
 I_hat = I_hat + I_hat_new
