@@ -10,7 +10,7 @@ R -e 'library(Rcpp); compileAttributes()'
 
 Use devtools to install locally and test things before you push!
 ```{bash}
-R -e 'library(devtools); document(); install()'
+R -e 'library(devtools); install(local=F)'
 ```
 
 Build package, e.g., for CRAN
