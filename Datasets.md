@@ -1,18 +1,21 @@
 ## Large scale linear classification
 These are the standard data sets to benchmark, modelled by logistic, linear model, and linear SVM:
-* rcv1
-* covtype
-* delta
-* mnist9
-* sido
-* alpha
-* beta
-* gamma
-* epsilon
-* zeta
-* fd
-* ocr
-* dna
+
+| Benchmark | Features | Observations (number of training/test if split) |
+| :---- | :----: | :----: | :----: |
+| [RCV1](http://leon.bottou.org/projects/sgd) | 47152 | 781265/23149 |
+| [covtype](https://archive.ics.uci.edu/ml/datasets/Covertype) | 54 | 581012 | 
+| [delta]()
+| [mnist9](http://yann.lecun.com/exdb/mnist/) | 2304 | 60000/10000 |
+| [sido]()
+| [alpha](http://leon.bottou.org/projects/sgd)
+| [beta]()
+| [gamma]()
+| [epsilon]()
+| [zeta]()
+| [fd]()
+| [ocr]()
+| [dna]()
 
 ## Economical Dataset
 - Possible one: http://economics.mit.edu/faculty/angrist/data1/data/angkru1991
