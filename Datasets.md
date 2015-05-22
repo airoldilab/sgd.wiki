@@ -1,5 +1,5 @@
 ## Large scale linear classification
-These are the standard data sets to benchmark, modelled by logistic, linear model, and linear SVM:
+These are the standard data sets in publications, modelled by logistic, linear model, and linear SVMs.
 
 | Benchmark | Features | Observations (number of training/test if split) |
 | :---- | :----: | :----: | :----: |
