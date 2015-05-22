@@ -21,5 +21,6 @@ Also, several interesting datasets could be found here.
 https://www.aeaweb.org/articles.php?doi=10.1257/jep.28.2
 Could someone take a look at this and make a quick summary of what opportunities are there?
 
-### medfly
-To be used for Cox proportional hazards model.
+## Survival analysis
+Data sets to be used for Cox proportional hazards model:
+* medfly
