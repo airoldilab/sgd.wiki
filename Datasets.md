@@ -1,4 +1,5 @@
-## Large scale linear classification (logistic, linear model, and linear SVM)
+## Large scale linear classification
+These are the standard data sets to benchmark, modelled by logistic, linear model, and linear SVM:
 * rcv1
 * covtype
 * delta
