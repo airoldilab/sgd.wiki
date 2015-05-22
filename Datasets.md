@@ -1,5 +1,3 @@
-## Dataset For Testing
-
 ### Economical Dataset
 - Possible one: http://economics.mit.edu/faculty/angrist/data1/data/angkru1991
 
@@ -18,3 +16,18 @@ The first 20000 data points from Cov Type data were tested. Results from asgd, i
 
 ### medfly
 To be used for Cox proportional hazards model.
+
+### Others
+* rcv1
+* covtype
+* delta
+* mnist9
+* sido
+* alpha
+* beta
+* gamma
+* epsilon
+* zeta
+* fd
+* ocr
+* dna
