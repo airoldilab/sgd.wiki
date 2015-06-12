@@ -3,12 +3,12 @@ These are the standard data sets in publications, modelled by logistic, linear m
 
 | Benchmark | Features | Observations (number of training/test if split) |
 | :---- | :----: | :----: | :----: |
-| [RCV1](http://leon.bottou.org/projects/sgd) | 47152 | 781265/23149 |
+| [rcv1](http://leon.bottou.org/projects/sgd) | 47152 | 781265/23149 |
 | [covtype](https://archive.ics.uci.edu/ml/datasets/Covertype) | 54 | 581012 | 
 | [delta](http://largescale.ml.tu-berlin.de/instructions/) | 500 | 500000 |
-| [mnist9](http://yann.lecun.com/exdb/mnist/) | 2304 | 60000/10000 |
+| [mnist](http://yann.lecun.com/exdb/mnist/) | 2304 | 60000/10000 |
 | [sido](http://www.causality.inf.ethz.ch/data/SIDO.html) | 4932 | 12678
-| [alpha](http://leon.bottou.org/projects/sgd)
+| [alpha](http://leon.bottou.org/projects/sgd) | 500 | 250000/250000 |
 | [beta](http://largescale.ml.tu-berlin.de/instructions/) | 500 | 500000 |
 | [gamma](http://largescale.ml.tu-berlin.de/instructions/) | 500 | 500000 |
 | [epsilon](http://largescale.ml.tu-berlin.de/instructions/) | 2000 | 500000 |
