@@ -39,9 +39,9 @@ The trace of the observed Fisher information `I_hat`, i.e., the sum of the diago
 We build a `d`-parameter (diagonal) matrix approximation to the Fisher information based on the diagonal of the observed Fisher information:
 ```
 I_hat = ∇l(θ_{n-1}; yn)^2
-D_n = 1/I_hat
+D_n = 1/(I_hat + ε)
 ```
-We save computation by noting that the diagonal of the observed Fisher information, i.e., the diagonal of `∇l(θ_{n-1}; yn)∇l(θ_{n-1}; yn)^T`, is equivalent to taking the component-wise squares of `∇l(θ_{n-1}; yn)`.
+We save computation by noting that the diagonal of the observed Fisher information, i.e., the diagonal of `∇l(θ_{n-1}; yn)∇l(θ_{n-1}; yn)^T`, is equivalent to taking the component-wise squares of `∇l(θ_{n-1}; yn)`. The defaults are a value `ε=1e-6` to prevent division by zero and other numerical stability reasons.
 
 ## adagrad
 We follow Duchi et al. (2011). The idea is to perform a diagonal approximation to the Fisher information based on including previous history of the Fisher information with the new one.
