@@ -21,7 +21,7 @@ We adopt the generalized formulation mentioned in Xu (2011) with scalar hyperpar
 ```
 The defaults are `scale=1`, `γ=1`, `α` is the minimum eigenvalue of the covariance of the data's design matrix, and `c=1` if not averaging, `c=2/3` if averaging.
 
-Note that as special cases, this includes the popular learning rates `α_n = scale/n` and `α_n = scale`.
+Note that as special cases, this includes the popular learning rates `α_n = scale/n` and `α_n = scale`. **how?**
 
 ## one-dim-eigen
 We build a scalar approximation to the Fisher information based on an upper bound of the minimum eigenvalue of the observed Fisher information:
