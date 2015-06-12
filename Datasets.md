@@ -5,17 +5,17 @@ These are the standard data sets in publications, modelled by logistic, linear m
 | :---- | :----: | :----: | :----: |
 | [RCV1](http://leon.bottou.org/projects/sgd) | 47152 | 781265/23149 |
 | [covtype](https://archive.ics.uci.edu/ml/datasets/Covertype) | 54 | 581012 | 
-| [delta]()
+| [delta](http://largescale.ml.tu-berlin.de/instructions/) | 500 | 500000 |
 | [mnist9](http://yann.lecun.com/exdb/mnist/) | 2304 | 60000/10000 |
-| [sido]()
+| [sido](http://www.causality.inf.ethz.ch/data/SIDO.html) | 4932 | 12678
 | [alpha](http://leon.bottou.org/projects/sgd)
-| [beta]()
-| [gamma]()
-| [epsilon]()
-| [zeta]()
-| [fd]()
-| [ocr]()
-| [dna]()
+| [beta](http://largescale.ml.tu-berlin.de/instructions/) | 500 | 500000 |
+| [gamma](http://largescale.ml.tu-berlin.de/instructions/) | 500 | 500000 |
+| [epsilon](http://largescale.ml.tu-berlin.de/instructions/) | 2000 | 500000 |
+| [zeta](http://largescale.ml.tu-berlin.de/instructions/) | 2000 | 500000 |
+| [fd](http://largescale.ml.tu-berlin.de/instructions/) | 900 | 5469800 |
+| [ocr](http://largescale.ml.tu-berlin.de/instructions/) | 1156 | 3500000 |
+| [dna](http://largescale.ml.tu-berlin.de/instructions/) | 200 | 50000000 |
 
 ## Survival analysis
 Data sets to be used for Cox proportional hazards model:
