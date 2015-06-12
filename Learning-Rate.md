@@ -48,18 +48,18 @@ We follow Duchi et al. (2011). The idea is to perform a diagonal approximation t
 ```
 I_hat_new = ∇l(θ_{n-1}; yn)^2
 I_hat = I_hat + I_hat_new
-D_n =  α/(I_hat + ε)^(1/2)
+D_n =  η/(I_hat + ε)^(1/2)
 ```
-The observed Fisher information `I_hat` is the sum of two terms: `I_hat` from the previous iteration, and `I_hat_new` which is the diagonal of `∇l(θ_{n-1}; yn)∇l(θ_{n-1}; yn)^T`. The defaults are a step size `alpha=1` and value `ε=1e-6` to prevent division by zero and other numerical stability reasons.
+The observed Fisher information `I_hat` is the sum of two terms: `I_hat` from the previous iteration, and `I_hat_new` which is the diagonal of `∇l(θ_{n-1}; yn)∇l(θ_{n-1}; yn)^T`. The defaults are a step size `η=1` and value `ε=1e-6` to prevent division by zero and other numerical stability reasons.
 
 ## rmsprop
 We follow Tieleman and Hinton (2012). The idea is to make Adagrad less aggressive in order to account for cases when a very noisy gradient may too strongly affect previous history. It takes a moving average of previous history of the Fisher information with the new one.
 ```
 I_hat_new = ∇l(θ_{n-1}; yn)^2
 I_hat = γ * I_hat + (1 - γ) * I_hat_new
-D_n = α/(I_hat + ε)^(1/2)
+D_n = η/(I_hat + ε)^(1/2)
 ```
-The observed Fisher information `I_hat` is the weighted average of two terms: `I_hat` from the previous iteration, and `I_hat_new` which is the diagonal of `∇l(θ_{n-1}; yn)∇l(θ_{n-1}; yn)^T`. The defaults are a step size `α=1`, decay rate `γ=0.9` which determines how much to weight previous information, and value `ε=1e-6` to prevent division by zero and other numerical stability reasons.
+The observed Fisher information `I_hat` is the weighted average of two terms: `I_hat` from the previous iteration, and `I_hat_new` which is the diagonal of `∇l(θ_{n-1}; yn)∇l(θ_{n-1}; yn)^T`. The defaults are a step size `η=1`, decay rate `γ=0.9` which determines how much to weight previous information, and value `ε=1e-6` to prevent division by zero and other numerical stability reasons.
 
 ## adam
 We follow Kingma and Ba (2015). The idea is to combine nice properties from both Adagrad and rmsprop.
