@@ -1,0 +1,1 @@
+Here we keep notes about model checking with stochastic gradient descent.
