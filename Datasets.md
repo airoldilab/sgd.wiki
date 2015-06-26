@@ -25,7 +25,7 @@ Data sets to be used for Cox proportional hazards model:
 * Economical Dataset: http://economics.mit.edu/faculty/angrist/data1/data/angkru1991
 * Also, several interesting datasets could be found here: https://www.aeaweb.org/articles.php?doi=10.1257/jep.28.2 Could someone take a look at this and make a quick summary of what opportunities are there?
 
-## Some more repositories
+## Some more data repositories
 * http://ocp.hul.harvard.edu/contagion/plague.html
 * http://mbostock.github.com/d3/
 * http://lib.stat.cmu.edu/apstat/
