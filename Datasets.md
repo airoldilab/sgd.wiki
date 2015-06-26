@@ -50,5 +50,5 @@ Data sets to be used for Cox proportional hazards model:
 * http://www.wiod.org/new_site/database/wiots.htm
 * https://wikileaks.org/sony/emails/
 R HPC
-http://stats.stackexchange.com/questions/61845/large-scale-cox-regression-with-r-big-data
-http://cran.r-project.org/web/packages/sgd/index.html
+* http://stats.stackexchange.com/questions/61845/large-scale-cox-regression-with-r-big-data
+* http://cran.r-project.org/web/packages/sgd/index.html
