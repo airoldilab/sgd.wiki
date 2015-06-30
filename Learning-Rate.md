@@ -70,3 +70,4 @@ We follow Martens and Grosse (2015). The idea is to efficiently approximate the 
 ## Recommended resources
 * [Course notes for Stanford's CS231n Convolutional Neural Networks for Visual Recognition](http://cs231n.github.io/neural-networks-3/) by Andrej Karpathy.
 * [Advances in optimizing Recurrent Networks](http://arxiv.org/abs/1212.0901v2) by Yoshua Bengio, Nicolas Boulanger-Lewandowski, and Razvan Pascanu.
+* [Notes by Colin Raffel](http://colinraffel.com/wiki/stochastic_optimization_techniques)
