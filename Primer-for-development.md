@@ -28,3 +28,4 @@ R CMD check --as-cran sgd_0.1.tar.gz
 
 Also helpful:
 * [Non-ASCII](https://stat.ethz.ch/pipermail/r-help/2010-September/251194.html)
+* [Including static PDF vignettes](https://cran.r-project.org/web/packages/R.rsp/vignettes/R_packages-Static_PDF_and_HTML_vignettes.pdf)
