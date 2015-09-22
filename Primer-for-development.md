@@ -24,3 +24,6 @@ Check package for CRAN submission
 ```{bash}
 R CMD check sgd_0.1.tar.gz
 ```
+
+Also helpful:
+* [Non-ASCII](https://stat.ethz.ch/pipermail/r-help/2010-September/251194.html)
